@@ -127,7 +127,7 @@ function render() {
   const active = tasks.filter(task => !task.done);
   const completed = tasks.filter(task => task.done);
   get('remaining').textContent = active.length + ' remaining';
-  const focus = currentTask() ?? active[0];
+  const focus = displayedPriority();
   get('glance-focus').dataset.id = focus?.id ?? '';
   get('glance-name').textContent = focus?.name ?? 'No upcoming tasks';
   const glanceDescription = get('glance-description');
@@ -317,6 +317,10 @@ function currentTask() {
   return tasks.find(task => task.startedAt != null);
 }
 
+function displayedPriority() {
+  return currentTask() ?? tasks.find(task => !task.done);
+}
+
 function sampleTrackingClock() {
   const task = currentTask();
   if (!task) {
@@ -365,7 +369,7 @@ function startTask(task, fromShortcut = false) {
 }
 
 function updateTimes(now) {
-  const focus = currentTask() ?? tasks.find(task => !task.done);
+  const focus = displayedPriority();
   function writeTime(time, task) {
     if (!time || !task) return;
     const seconds = Math.floor((task.trackedMs ?? 0) / 1000);
@@ -1061,7 +1065,7 @@ if (desktop) {
 }
 
 window.addEventListener('desktop-window-switch', () => {
-  const task = currentTask();
+  const task = displayedPriority();
   if (preferences.focusSwitch && task) {
     native('show_task_reminder', {title: task.name});
   }
