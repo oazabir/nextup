@@ -311,6 +311,7 @@ button.task-time { padding: 3px 6px; border-color: transparent; background: tran
 }
 .widget:not(.hover-expanded, :has(#expand[aria-pressed=true], .task :focus-visible, .task-editor, .task.dragging, #task-menu:not([hidden]))) {
   background: transparent;
+  color: #c4f7b0;
 }
 .widget:not(.hover-expanded, :has(#expand[aria-pressed=true], .task :focus-visible, .task-editor, .task.dragging, #task-menu:not([hidden]))) :is(.widget-top, .widget-body, .check-question, #shortcut-guide, #task-storage-status) { display: none; }
 .widget:not(.hover-expanded, :has(#expand[aria-pressed=true], .task :focus-visible, .task-editor, .task.dragging, #task-menu:not([hidden]))) .glance { display: block; animation: reveal .22s var(--ease) both; }
