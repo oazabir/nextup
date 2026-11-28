@@ -304,6 +304,11 @@ button.task-time { padding: 3px 6px; border-color: transparent; background: tran
 #glance-next li { display: flex; justify-content: space-between; gap: 12px; padding: 1px 0; }
 #glance-next li + li { color: #4c5e86; }
 .glance-preview-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Extend the title clipping bounds so the shadow can paint beyond the text. */
+.glance-focus strong, .glance-preview-name {
+  padding-inline: 10px;
+  margin-inline: -10px;
+}
 .widget:not(.hover-expanded, :has(#expand[aria-pressed=true], .task :focus-visible, .task-editor, .task.dragging, #task-menu:not([hidden]))) {
   background: transparent;
 }
