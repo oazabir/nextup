@@ -115,6 +115,7 @@ h1 { font-size: clamp(38px, 5vw, 68px); line-height: 1.03; letter-spacing: -.04e
   background-repeat: no-repeat;
 }
 .widget {
+  --panel-background: #202838;
   position: fixed;
   z-index: 3;
   left: clamp(14px, 3vw, 42px);
@@ -125,7 +126,7 @@ h1 { font-size: clamp(38px, 5vw, 68px); line-height: 1.03; letter-spacing: -.04e
   flex-direction: column;
   overflow: hidden;
   border-radius: 16px;
-  background: transparent;
+  background: var(--panel-background);
   color: white;
   text-shadow: 0 1px 2px #000, 0 0 4px #000, 0 0 8px #000c;
   transition: transform .38s var(--ease), opacity .24s, visibility .38s;
@@ -138,7 +139,7 @@ h1 { font-size: clamp(38px, 5vw, 68px); line-height: 1.03; letter-spacing: -.04e
   padding: 4px;
   border: 1px solid #ffffffc9;
   border-radius: 9px;
-  background: transparent;
+  background: var(--panel-background);
 }
 #edit-task { display: block; padding: 5px 12px; border: 0; border-radius: 5px; background: transparent; color: var(--ink); font-size: 13px; }
 #edit-task:is(:hover, :focus-visible) { background: var(--accent); color: white; }
@@ -272,7 +273,7 @@ button.task-time { padding: 3px 6px; border-color: transparent; background: tran
   transition: background-color .18s;
 }
 #different:hover:not(:disabled), #task-link-open:hover { background: #0003; }
-.glance { display: none; padding: 10px 12px 0; }
+.glance { display: none; padding: 10px 12px; }
 .glance-focus {
   display: flex;
   align-items: baseline;
@@ -303,8 +304,11 @@ button.task-time { padding: 3px 6px; border-color: transparent; background: tran
 #glance-next li { display: flex; justify-content: space-between; gap: 12px; padding: 1px 0; }
 #glance-next li + li { color: #4c5e86; }
 .glance-preview-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.widget:not(.hover-expanded,:has(#expand[aria-pressed=true], .task :focus-visible, .task-editor, .task.dragging, #task-menu:not([hidden]))) :is(.widget-top, .widget-body) { display: none; }
-.widget:not(.hover-expanded,:has(#expand[aria-pressed=true], .task :focus-visible, .task-editor, .task.dragging, #task-menu:not([hidden]))) .glance { display: block; animation: reveal .22s var(--ease) both; }
+.widget:not(.hover-expanded, :has(#expand[aria-pressed=true], .task :focus-visible, .task-editor, .task.dragging, #task-menu:not([hidden]))) {
+  background: transparent;
+}
+.widget:not(.hover-expanded, :has(#expand[aria-pressed=true], .task :focus-visible, .task-editor, .task.dragging, #task-menu:not([hidden]))) :is(.widget-top, .widget-body, .check-question, #shortcut-guide, #task-storage-status) { display: none; }
+.widget:not(.hover-expanded, :has(#expand[aria-pressed=true], .task :focus-visible, .task-editor, .task.dragging, #task-menu:not([hidden]))) .glance { display: block; animation: reveal .22s var(--ease) both; }
 .hover-expanded :is(.widget-top, .widget-body) { animation: reveal .22s var(--ease) both; }
 
 
