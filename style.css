@@ -311,24 +311,17 @@ button.task-time { padding: 3px 6px; border-color: transparent; background: tran
 #glance-next li { display: flex; justify-content: space-between; gap: 12px; padding: 1px 0; }
 #glance-next li + li { color: #4c5e86; }
 .glance-preview-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* Extend the title clipping bounds so the shadow can paint beyond the text. */
-.glance-focus strong, .glance-preview-name {
-  padding-inline: 10px;
-  margin-inline: -10px;
-}
 .widget:not(.hover-expanded, :has(#expand[aria-pressed=true], .task :focus-visible, .task-editor, .task.dragging, #task-menu:not([hidden]))) {
-  background: transparent;
-  color: #c7e2ff;
-  border-color: transparent;
-  backdrop-filter: none;
-  box-shadow: none;
-  text-shadow: 0 1px 2px #000, 0 0 4px #000, 0 0 8px #000c;
+  background: linear-gradient(150deg, #f9fcffdf, #e2edfbcc);
+  color: #172843;
+  border-color: #ffffffa6;
+  backdrop-filter: var(--desktop-backdrop, blur(18px) saturate(130%));
+  box-shadow: inset 0 1px 0 #ffffff80, 0 4px 12px #253e6326;
 }
 .widget:not(.hover-expanded, :has(#expand[aria-pressed=true], .task :focus-visible, .task-editor, .task.dragging, #task-menu:not([hidden]))) :is(.widget-top, .widget-body, .check-question, #shortcut-guide, #task-storage-status) { display: none; }
 .widget:not(.hover-expanded, :has(#expand[aria-pressed=true], .task :focus-visible, .task-editor, .task.dragging, #task-menu:not([hidden]))) .glance { display: block; animation: reveal .22s var(--ease) both; }
-.widget .glance :is(.glance-focus, .tracking #glance-time, #glance-next, #glance-next li + li) {
+.widget .glance-focus {
   color: inherit;
-  text-shadow: inherit;
 }
 .hover-expanded :is(.widget-top, .widget-body) { animation: reveal .22s var(--ease) both; }
 @media (forced-colors: active) { #glance-next, #glance-next li + li { color: CanvasText; } }
