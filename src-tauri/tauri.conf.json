@@ -22,6 +22,7 @@
         "height": 180,
         "visible": false,
         "decorations": false,
+        "acceptFirstMouse": true,
         "resizable": false,
         "transparent": true,
         "shadow": false

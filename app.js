@@ -1057,6 +1057,35 @@ function sizeDesktop() {
 }
 
 if (desktop) {
+  const widget = get('widget');
+  let dragPress;
+  let dragged = false;
+  widget.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    dragged = false;
+    if (!widget.querySelector('.glance').getClientRects().length) return;
+    clearTimeout(hoverExpandTimer);
+    dragPress = {id: event.pointerId, x: event.screenX, y: event.screenY};
+    event.target.setPointerCapture(event.pointerId);
+  });
+  widget.addEventListener('pointermove', event => {
+    if (dragPress?.id !== event.pointerId || !(event.buttons & 1)) return;
+    if (Math.hypot(event.screenX - dragPress.x, event.screenY - dragPress.y) < 4) return;
+    dragPress = undefined;
+    dragged = true;
+    native('start_widget_drag');
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    widget.addEventListener(type, event => {
+      if (dragPress?.id === event.pointerId) dragPress = undefined;
+    });
+  }
+  widget.addEventListener('click', event => {
+    if (!dragged || event.detail === 0) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, {capture: true});
+
   document.querySelector('.widget-top').addEventListener('mousedown', event => {
     if (event.button !== 0 || event.target.closest('button')) return;
     event.preventDefault();
